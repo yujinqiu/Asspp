@@ -1,5 +1,12 @@
 # Changelog
 
+## 4.3.2 - 2026-11-30
+
+### Fixes
+
+- Write Apple's returned SINF authorization into downloaded mobile packages before reporting completion. Missing authorization could allow installation but prevent launch, as seen with Muze.
+- Propagate authorization-write failures as failed downloads. Add archive-level regression coverage for main app and extension license entries.
+
 ## 4.3.1 - 2026-11-30
 
 ### Fixes

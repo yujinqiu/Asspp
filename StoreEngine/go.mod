@@ -8,6 +8,7 @@ require (
 	github.com/majd/ipatool/v2 v2.8.1-0.20261109170039-f137223276dd
 	github.com/schollz/progressbar/v3 v3.19.1
 	golang.org/x/net v0.58.0
+	howett.net/plist v1.0.1
 )
 
 require (
@@ -71,7 +72,6 @@ require (
 	google.golang.org/protobuf v1.36.11 // indirect
 	gopkg.in/errgo.v1 v1.0.1 // indirect
 	gopkg.in/retry.v1 v1.0.3 // indirect
-	howett.net/plist v1.0.1 // indirect
 )
 
 replace github.com/majd/ipatool/v2 => github.com/yujinqiu/ipatool/v2 v2.8.1-0.20261130061454-fac94c767e45

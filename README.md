@@ -30,6 +30,8 @@ The engine dependency is pinned in StoreEngine/go.mod; update it there and run t
 
 Version 4.3.1 fixes `failed to resolve the country code: available storefronts request failed` by adopting Apple's scoped storefront bag. It does not require changing the Apple account region.
 
+Version 4.3.2 writes Apple's returned SINF authorization into mobile packages before download completion. Packages downloaded with 4.3.0 or 4.3.1 may be missing it: download them again with 4.3.2 and install over the existing app to preserve its data.
+
 ---
 
 # Upstream Asspp

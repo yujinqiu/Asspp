@@ -8,6 +8,8 @@ Operations include login, explicit import of the existing ipatool session, accou
 
 Downloads report progress, receive cancellation through SIGTERM/context and preserve upstream HTTP range validation. Swift validates package identity/platform before final placement and keeps partial files for paused downloads.
 
+Mobile download completion includes two required SDK operations: `Download`, then `ReplicateSinf` with the returned authorization data and destination path. A successful transfer alone is not an installable licensed package. Authorization-write errors must propagate before Swift marks the package completed. Native Mac packages with no mobile SINF follow the SDK's Mac packaging path.
+
 Build with `go build -trimpath`. `Resources/Scripts/build.store-engine.sh` embeds the result in `Asspp.app/Contents/Helpers`. CI pins dependencies with go.mod/go.sum and runs `go test -race ./...`. Never print or commit a real helper response: opaque state is private authentication data.
 
 Upstream: https://github.com/majd/ipatool (MIT). The pinned commit includes local modern authentication and the restore-image User-Agent compatibility fix.

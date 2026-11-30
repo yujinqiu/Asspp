@@ -152,7 +152,7 @@ func perform(ctx context.Context, store appstore.AppStore, req *request, emit fu
 				}
 			}
 		}()
-		_, err := store.Download(appstore.DownloadInput{Context: ctx, Account: info.Account, App: lookup.App, OutputPath: req.Output, ExternalVersionID: req.VersionID, Platform: req.Platform, Progress: bar})
+		err := downloadWithLicense(store, appstore.DownloadInput{Context: ctx, Account: info.Account, App: lookup.App, OutputPath: req.Output, ExternalVersionID: req.VersionID, Platform: req.Platform, Progress: bar})
 		close(done)
 		worker.Wait()
 		return response{}, err
@@ -165,6 +165,25 @@ func perform(ctx context.Context, store appstore.AppStore, req *request, emit fu
 	default:
 		return response{}, fmt.Errorf("unsupported store operation")
 	}
+}
+
+type licensedDownloader interface {
+	Download(appstore.DownloadInput) (appstore.DownloadOutput, error)
+	ReplicateSinf(appstore.ReplicateSinfInput) error
+}
+
+func downloadWithLicense(store licensedDownloader, input appstore.DownloadInput) error {
+	out, err := store.Download(input)
+	if err != nil {
+		return err
+	}
+	if input.Platform == appstore.PlatformMacOS && len(out.Sinfs) == 0 {
+		return nil
+	}
+	if err := store.ReplicateSinf(appstore.ReplicateSinfInput{Sinfs: out.Sinfs, PackagePath: out.DestinationPath}); err != nil {
+		return fmt.Errorf("write App Store package authorization: %w", err)
+	}
+	return nil
 }
 
 func errorCode(err error) string {

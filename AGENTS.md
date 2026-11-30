@@ -99,6 +99,7 @@ SwiftUI views organized by feature: Account, Search, Download, Installed (macOS 
 ## Fork validation and packaging
 
 - `cd StoreEngine && go test -race ./...` tests cookie persistence, account isolation, password removal and error redaction.
+- The Go download pipeline must call `Download` followed by `ReplicateSinf`; `DownloadOutput.Sinfs` is not injected by the SDK's `Download` method. Archive-level tests verify required SINF entries and failure propagation before completion.
 - `cd StoreEngine && ASSPP_LIVE_STORE_TEST=1 go test -run TestLiveMuzeStorefrontLookup -v` verifies the live US Muze catalog using public metadata only, with no Keychain access. Keep network checks opt-in.
 - `bash Resources/Scripts/check.downloads.sh` runs the existing download protocol and localization checks.
 - `build.store-engine.sh` is an Xcode macOS build phase; install Go 1.26.5+ and xcbeautify.
