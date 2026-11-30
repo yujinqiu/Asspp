@@ -73,3 +73,5 @@ require (
 	gopkg.in/retry.v1 v1.0.3 // indirect
 	howett.net/plist v1.0.1 // indirect
 )
+
+replace github.com/majd/ipatool/v2 => github.com/yujinqiu/ipatool/v2 v2.8.1-0.20261130061454-fac94c767e45

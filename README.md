@@ -28,6 +28,8 @@ The macOS fork uses bundle ID `cn.yumyu.Asspp`, keeps its sessions separate from
 
 The engine dependency is pinned in StoreEngine/go.mod; update it there and run the tests before releasing a new version. See [engine documentation](StoreEngine/README.md).
 
+Version 4.3.1 fixes `failed to resolve the country code: available storefronts request failed` by adopting Apple's scoped storefront bag. It does not require changing the Apple account region.
+
 ---
 
 # Upstream Asspp

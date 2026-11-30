@@ -57,7 +57,7 @@ xcconfig hierarchy: `Debug.xcconfig`/`Release.xcconfig` → `Base.xcconfig` → 
 
 ### Backend Layer (`Asspp/Backend/`)
 
-- **StoreEngine/**: macOS Swift stdio bridge, per-account local Keychain session store, cancellable downloads, and platform authenticator. The bundled `Contents/Helpers/AssppStore` is built from the root `StoreEngine/` Go module, pinned to ipatool commit `f137223276dd` (modern authentication plus restore-image User-Agent fix). Secrets travel through stdin/stdout pipes only, never arguments or logs. Public account metadata in manifests contains no tokens or passwords.
+- **StoreEngine/**: macOS Swift stdio bridge, per-account local Keychain session store, cancellable downloads, and platform authenticator. The bundled `Contents/Helpers/AssppStore` is built from the root `StoreEngine/` Go module. The Go module replaces ipatool with `yujinqiu/ipatool` commit `fac94c767e45`: upstream `f137223276dd` plus storefront fix `3b02b4c55576`, without unrelated authentication or purchase changes. Secrets travel through stdin/stdout pipes only, never arguments or logs. Public account metadata in manifests contains no tokens or passwords.
 - **AppStore/**: `AppStore` singleton manages accounts and device identifier. `AuthenticationService` uses `StoreAuthenticator`: the bundled modern engine on macOS and ApplePackage on iOS. `AddAccountView` retains the authenticator across verification-code attempts. Mac account/session Keychain services are local-only and separate from upstream iOS accounts. `AppPackage`/`AppPackageArchive`/`UserAccount` are model wrappers around ApplePackage types.
 - **Downloader/**: `Downloads` singleton manages download queue via `Digger`. `PackageManifest` tracks per-download state and IPA signature injection. Downloads persist to `Documents/Asspp/Packages/`. Mac downloads are completed and signed by the helper, validated before final placement; iOS retains Digger/signature injection. Paused Mac transfers keep a private temporary `.tmp` file for HTTP range resume. Cache lookup includes app version and platform.
 - **Installer/**: iOS-only Vapor HTTPS server serving IPA files for OTA installation via `itms-services://` protocol. Uses TLS certs from `Certificates/localhost.qaq.wiki/` bundle.
@@ -99,6 +99,7 @@ SwiftUI views organized by feature: Account, Search, Download, Installed (macOS 
 ## Fork validation and packaging
 
 - `cd StoreEngine && go test -race ./...` tests cookie persistence, account isolation, password removal and error redaction.
+- `cd StoreEngine && ASSPP_LIVE_STORE_TEST=1 go test -run TestLiveMuzeStorefrontLookup -v` verifies the live US Muze catalog using public metadata only, with no Keychain access. Keep network checks opt-in.
 - `bash Resources/Scripts/check.downloads.sh` runs the existing download protocol and localization checks.
 - `build.store-engine.sh` is an Xcode macOS build phase; install Go 1.26.5+ and xcbeautify.
 - Mac builds require `ENABLE_USER_SCRIPT_SANDBOXING=NO` for the Go compiler and module cache. The Mac fork is distributed outside the App Store and runs devicectl/helper processes as the current user. It does not ship Apple private framework assets or user credentials.

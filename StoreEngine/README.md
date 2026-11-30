@@ -11,3 +11,7 @@ Downloads report progress, receive cancellation through SIGTERM/context and pres
 Build with `go build -trimpath`. `Resources/Scripts/build.store-engine.sh` embeds the result in `Asspp.app/Contents/Helpers`. CI pins dependencies with go.mod/go.sum and runs `go test -race ./...`. Never print or commit a real helper response: opaque state is private authentication data.
 
 Upstream: https://github.com/majd/ipatool (MIT). The pinned commit includes local modern authentication and the restore-image User-Agent compatibility fix.
+
+The `go.mod` replacement pins https://github.com/yujinqiu/ipatool at `fac94c767e45`: base `f137223276dd` with upstream storefront fix `3b02b4c55576` backported. Apple's legacy availableStoreFronts endpoint now returns 404; the resolver reads the account-scoped bag, validates its actual country/ID, and uses only a trusted Apple list URL when necessary. This keeps the fix independent of unrelated authentication and purchase changes in newer upstream revisions.
+
+`ASSPP_LIVE_STORE_TEST=1 go test -run TestLiveMuzeStorefrontLookup -v` exercises the live public Muze listing without credentials. Ordinary tests remain offline.
