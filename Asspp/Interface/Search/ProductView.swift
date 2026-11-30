@@ -104,10 +104,19 @@ struct ProductView: View {
         } message: {}
     }
 
-    /// Rotates the password token and requests a license for the current
-    /// account. Sets `licenseHint` to a success message; callers handle errors.
+    /// Keep the license result visible for both the pricing button and alert.
     private func acquireLicense() async throws {
         guard let account else { return }
+        do {
+            try await requestLicense(account)
+            licenseHint = Hint(message: String(localized: "Request Succeeded"), color: .green)
+        } catch {
+            licenseHint = Hint(message: error.localizedDescription, color: .red)
+            throw error
+        }
+    }
+
+    private func requestLicense(_ account: AppStore.UserAccount) async throws {
         #if os(macOS)
             try await ModernStore.shared.purchase(account: account.account, package: archive.package)
         #else
@@ -119,7 +128,6 @@ struct ProductView: View {
             )
         }
         #endif
-        licenseHint = Hint(message: String(localized: "Request Succeeded"), color: .green)
     }
 
     var packageHeader: some View {
